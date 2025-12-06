@@ -40,9 +40,20 @@
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
 	 */
 	// "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
+	"d1_databases": [
+		{
+			"binding": "DB_CALLS",
+			"database_name": "outbound_calls",
+			"database_id": "3eaa4f47-68e6-4e38-b793-91c775abb9f3"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MY_BUCKET",
+			"bucket_name": "csv-uploads"
+		}
+	],
 	"triggers": {
-		"crons": [
-			"* * * * *"
-		]
+		"crons": ["*/10 14-24 * * 2-7"]
 	}
 }
